@@ -3,4 +3,4 @@ resources:
 images:
   - name: ghcr.io/omartheone104/vcdle
     newTag: latest
-    digest: sha256:413df2a4de752136ddd64fad6dbc8f5c2afea46fcc2d665576cb3347a1e6aecc
+    digest: sha256:42fd48b34855def3920e4b715d7fca593a88029e4832af027ffae8db63304d8d
