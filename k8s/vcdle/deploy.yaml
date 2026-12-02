@@ -18,6 +18,8 @@ spec:
         - name: vcdle
           image: ghcr.io/omartheone104/vcdle:latest
           env:
+            - name: TZ
+              value: America/New_York
             - name: TOKEN
               valueFrom:
                 secretKeyRef:
