@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mindcraft-cm
+data:
+  EULA: "TRUE"
+  SERVER_NAME: "MINDCRAFT"
+  TYPE: "PAPER"
+  VERSION: "1.21.11"
+  MAX_PLAYERS: "10"
+  MODE: "survival"
+  DIFFICULTY: "hard"
+  MOTD: "craft mine and then mine craft"
+  ALLOW_FLIGHT: "TRUE"
+  OVERRIDE_ICON: "TRUE"
+  SNOOPER_ENABLED: "FALSE"
+  ENABLE_WHITELIST: "TRUE"
+  WHITELIST: "KarmaReplicant"
+  RCON_CMDS_STARTUP: |-
+    op KarmaReplicant
+    gamerule doInsomnia false
+    gamerule playersSleepingPercentage 5
+    gamerule spawnRadius 25
