@@ -6,7 +6,7 @@ data:
   EULA: "TRUE"
   SERVER_NAME: "MINDCRAFT"
   TYPE: "PAPER"
-  VERSION: "1.21.11"
+  VERSION: "26.3"
   MAX_PLAYERS: "10"
   MODE: "survival"
   DIFFICULTY: "hard"
