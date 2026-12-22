@@ -22,8 +22,6 @@ spec:
             storageClass: local-path
           valkey-cluster:
             enabled: false
-          nodeSelector:
-            machine: bastion
           postgresql:
             enabled: true
             primary:
