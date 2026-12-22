@@ -5,4 +5,4 @@ resources:
 images:
   - name: ghcr.io/cjcocokrisp/blog
     newTag: latest
-    digest: sha256:a77dff2e2ef2a09b256db00b5bbd7da9a2138dfc26aff0366072b41aec82b3e6
+    digest: sha256:123c712035cf2946961a50583a4df1ae2af8065f4eaf296d404d51ad909bd508
