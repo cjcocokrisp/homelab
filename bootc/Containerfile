@@ -5,6 +5,12 @@ LABEL org.bootc.image-version="1.0"
 LABEL org.bootc.os-type="fedora"
 LABEL org.bootc.init-system="systemd"
 
+# Install config manager for dnf
+RUN dnf5 install -y 'dnf5-command(config-manager)'
+
+# Add config repo for latest version of tailscale
+RUN dnf config-manager addrepo --from-repofile=https://pkgs.tailscale.com/stable/fedora/tailscale.repo
+
 # Install Packages
 RUN dnf install -y \
       dnf-plugins-core \
