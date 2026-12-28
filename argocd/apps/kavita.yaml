@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kavita
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+  labels:
+    name: kavita
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kavita
+  source:
+    repoURL: https://github.com/cjcocokrisp/homelab
+    targetRevision: HEAD
+    path: k8s/kavita
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true

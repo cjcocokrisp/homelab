@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kavita
+  labels:
+    app: kavita
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kavita
+  template:
+    metadata:
+      labels:
+        app: kavita
+    spec:
+      nodeSelector:
+        machine: bastion
+      containers:
+      - name: kavita
+        image: jvmilazz0/kavita:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 5000
+          name: http
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /api/health
+            port: http
+          failureThreshold: 5
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /api/health
+            port: http
+          failureThreshold: 5
+          periodSeconds: 10
+        volumeMounts:
+          - name: library
+            mountPath:  /kavita/library
+          - mountPath: /kavita/config
+            name: config
+      volumes:
+      - name: library
+        nfs:
+          server: 192.168.0.4
+          path: /mnt/nfs/books
+      - name: config
+        persistentVolumeClaim:
+          claimName: kavita-pvc
+
